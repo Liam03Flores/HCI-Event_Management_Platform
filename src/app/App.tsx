@@ -42,6 +42,7 @@ import {
 } from '../pages/Operations';
 import { Avatar, Modal, dateLabel, roleLabel } from '../components/ui';
 import { CountdownDisplay } from '../components/CountdownDisplay';
+import { StaffFeatureHome } from '../components/StaffFeatureHome';
 import { seatTotal } from '../domain/service';
 
 const navItems = [
@@ -81,6 +82,7 @@ export function App() {
   if (!user) return <Login />;
   const admin = user.role === 'ADMIN';
   const unread = data.notifications.filter((n) => n.recipientId === user.id && !n.read).length;
+  if (!admin && route === '/') return <StaffFeatureHome />;
   const protectedRoutes = ['/people', '/teams', '/settings'];
   function page() {
     if (!admin && protectedRoutes.includes(route))
